@@ -1,6 +1,6 @@
 {
   "name": "einmaleins-arena",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "private": true,
   "description": "Lernspiel fürs kleine Einmaleins als installierbare Web-App",
   "type": "module",
@@ -17,6 +17,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
     "@playwright/test": "1.63",
     "eslint": "^10.15.0",
     "globals": "^17.14.0"

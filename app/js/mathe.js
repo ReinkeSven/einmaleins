@@ -171,7 +171,13 @@ const fracHtml = (v, raw) => {
   return `${m.w ? `${m.w}&thinsp;` : ''}<span class="fr"><span>${m.n}</span><span>${m.d}</span></span>`;
 };
 const valueHtml = (line, v) => ([10, 100, 1000].includes(line.step.d) ? D(decimal(v)) : fracHtml(v));
-const hintText = t => t.explain[0];
+/** Tipp: erster Schritt des Lösungswegs; endet er mit Doppelpunkt, kommt der nächste Schritt dazu
+ *  (beim Ordnen nicht, dort wäre der nächste Schritt schon die Lösung) */
+const hintText = t => {
+  const first = t.explain[0];
+  if (!first.trim().endsWith(':') || t.explain.length < 2) return first;
+  return t.kind === 'order' ? `${first.trim().slice(0, -1)}.` : `${first} ${t.explain[1]}`;
+};
 
 export function vMathePlay() {
   const t = sess.task, topic = topicOf(t.topic), done = sess.answered;
@@ -284,8 +290,8 @@ function mountWidget(root, t, given, locked) {
     };
   } else if (t.kind === 'dec') {
     box.innerHTML = `<div class="mdec"><input id="m-dec" inputmode="decimal" autocomplete="off" aria-label="Dezimalzahl" placeholder="z. B. 0,75">
-      ${t.periodic ? '<label class="mper"><span>Periode</span><input id="m-per" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Periode" placeholder="leer, wenn keine"></label>' : ''}</div>
-      ${t.periodic ? '<p class="small">Wiederholt sich etwas? 0,8333… schreibst du als <b>0,8</b> und Periode <b>3</b>. So sieht deine Zahl aus: <span class="mprev"></span></p>' : ''}`;
+      ${t.periodic ? '<label class="mper"><span>Periode</span><input id="m-per" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Periode"></label>' : ''}</div>
+      ${t.periodic ? '<p class="small">Wiederholt sich etwas? 0,8333… schreibst du als <b>0,8</b> und Periode <b>3</b>. Ohne Periode bleibt das Feld leer. So sieht deine Zahl aus: <span class="mprev"></span></p>' : ''}`;
     const inp = box.querySelector('#m-dec'), per = box.querySelector('#m-per'), prev = box.querySelector('.mprev');
     const preview = () => {
       if (!prev) return;

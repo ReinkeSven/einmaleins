@@ -2,6 +2,17 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [1.7.1] - 2026-12-12
+
+### Behoben
+- Mathearbeit: Formeln, gemischte Zahlen und Lösungswege wurden teils in ein fremdes Raster gezwängt (Klassenname `.mx` war schon für das Album vergeben); jetzt eigene Klasse `.m-nw`
+- Vergleichsaufgaben: Ausdruck in eigener Zeile, mittig, mit gezeichnetem Lückenkästchen statt Sonderzeichen
+- Hilfetexte stoßen nicht mehr an Knöpfe und Felder, Periodenfeld ohne abgeschnittenen Platzhalter, Bruchstrich mit Abstand zu den Feldern
+- Tipps, deren erster Schritt mit Doppelpunkt endet, zeigen den nächsten Schritt mit (außer beim Ordnen)
+
+### Hinzugefügt
+- Layout-Test mit den echten Schriften (320 und 390 px, alle Themen und Zustände): Text über Text, Text über Knöpfe und Felder inklusive Schatten, abgeschnittene Platzhalter, Überläufe und Klassen-Kollisionen bei Formeln
+
 ## [1.7.0] - 2026-12-12
 
 ### Hinzugefügt

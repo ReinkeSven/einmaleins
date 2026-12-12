@@ -10,3 +10,4 @@
 - UI-Texte auf Deutsch, Zielgruppe 12 Jahre.
 - Mathearbeit: Logik rein in `app/js/math/` (exakt rechnen mit `frac.js`, keine Fließkomma-Vergleiche), Oberfläche in `app/js/mathe.js`, eigener Speicher `einmaleins-mathe-v1`. Jeder Generator braucht Lösung, Lösungsweg und Tests mit vielen Zufallsaufgaben.
 - Zielgruppe der Mathearbeit: Lernerin mit wenig Verständnis für das Thema; frustfrei bauen: kurze Häppchen, erst erklären, Tipp ohne Strafe, zweiter Versuch, Bilder statt nur Zahlen, kein Zeitdruck, freundliche Sprache.
+- CSS-Klassen der Mathearbeit mit Präfix `m-` oder eindeutig benennen (Kollision `.mx` mit dem Album gab es schon). Nach Layout-Änderungen `npx playwright test layout` laufen lassen.

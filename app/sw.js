@@ -1,6 +1,6 @@
 // Service Worker: hält die App offline verfügbar.
 // Der Spielstand liegt im localStorage, nicht hier. Bei jeder Änderung an App-Dateien VERSION erhöhen.
-const VERSION = '1.7.0';
+const VERSION = '1.7.1';
 const CACHE = `einmaleins-${VERSION}`;
 const CORE = [
   './',

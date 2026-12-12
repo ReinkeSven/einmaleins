@@ -9,7 +9,7 @@ import {
 
 /* ---------- Darstellung (HTML-Bausteine) ---------- */
 export const F = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
-export const M = (w, n, d) => (n ? `<span class="mx">${w ? `${w}&thinsp;` : ''}${F(n, d)}</span>` : String(w));
+export const M = (w, n, d) => (n ? `<span class="m-nw">${w ? `${w}&thinsp;` : ''}${F(n, d)}</span>` : String(w));
 const FF = f => F(f.n, f.d);
 const MF = f => { const m = toMixed(f); return f.d === 1 ? String(f.n) : M(m.w, m.n, m.d); };
 /** Dezimalzahl mit Überstrich für die Periode */
@@ -55,7 +55,7 @@ function hauptnennerLines(list) {
   const L = lcmAll(list.map(f => f.d));
   return {
     L,
-    lines: [`Hauptnenner ${L}: ` + list.map(f => `<span class="mx">${FF(f)} = ${F(f.n * (L / f.d), L)}</span>`).join(', ')],
+    lines: [`Hauptnenner ${L}: ` + list.map(f => `<span class="m-nw">${FF(f)} = ${F(f.n * (L / f.d), L)}</span>`).join(', ')],
   };
 }
 function divisionLines(n, d) {
@@ -122,7 +122,7 @@ function genVergleichen(rand) {
   const r = cmp(a, b);
   const shownA = method === 'gleich' ? F(a.n, a.d) : FF(a), shownB = method === 'gleich' ? F(b.n, b.d) : FF(b);
   return {
-    kind: 'cmp', prompt: `Setze &lt;, &gt; oder = ein: ${shownA} ☐ ${shownB}`, check: ans => ({ ok: ans === SYM[r] }),
+    kind: 'cmp', prompt: `Setze &lt;, &gt; oder = ein:<span class="mexpr">${shownA}<span class="box" aria-label="Lücke"></span>${shownB}</span>`, check: ans => ({ ok: ans === SYM[r] }),
     sample: SYM[r], solution: `${shownA} ${SYM[r].replace('<', '&lt;').replace('>', '&gt;')} ${shownB}`, explain, method,
     visual: [a, b],
   };
@@ -163,7 +163,7 @@ function genGemischt(rand) {
   }
   const r = cmp(a, b);
   return {
-    kind: 'cmp', prompt: `Setze &lt;, &gt; oder = ein: ${showA} ☐ ${showB}`, check: ans => ({ ok: ans === SYM[r] }),
+    kind: 'cmp', prompt: `Setze &lt;, &gt; oder = ein:<span class="mexpr">${showA}<span class="box" aria-label="Lücke"></span>${showB}</span>`, check: ans => ({ ok: ans === SYM[r] }),
     sample: SYM[r], solution: `${showA} ${SYM[r].replace('<', '&lt;').replace('>', '&gt;')} ${showB}`, explain,
     visual: typ === 'ganze' ? null : [x.p, y.p],
   };
@@ -537,7 +537,7 @@ export function nextTopic(M) {
 }
 
 /* ---------- Kurze Erklärungen („So geht's“) je Thema ---------- */
-const NB = html => `<span class="mx">${html}</span>`;   // Formel nicht umbrechen
+const NB = html => `<span class="m-nw">${html}</span>`;   // Formel nicht umbrechen
 export const LESSONS = {
   vergleichen: {
     steps: [
@@ -551,9 +551,9 @@ export const LESSONS = {
   },
   gemischt: {
     steps: [
-      `<b>Erst die Ganzen vergleichen.</b> ${M(3, 1, 4)} &gt; ${M(2, 7, 8)}, weil 3 mehr als 2 ist.`,
+      `<b>Erst die Ganzen vergleichen.</b> ${NB(`${M(3, 1, 4)} &gt; ${M(2, 7, 8)}`)}, weil 3 mehr als 2 ist.`,
       '<b>Gleich viele Ganze?</b> Dann vergleichst du nur die Brüche.',
-      `<b>Unechter Bruch?</b> Erst umwandeln: ${F(11, 4)} → 11 : 4 = 2 Rest 3 → ${M(2, 3, 4)}`,
+      `<b>Unechter Bruch?</b> Erst umwandeln: ${NB(`${F(11, 4)} → 11 : 4 = 2 Rest 3 → ${M(2, 3, 4)}`)}`,
     ],
     tip: 'Ganze zuerst, dann den Bruch.',
   },

@@ -8,3 +8,5 @@
 - Bei Änderungen in `app/` die `VERSION` in `app/sw.js` erhöhen und `CHANGELOG.md` pflegen.
 - Speicherformat (`einmaleins-arena-v1` im localStorage) abwärtskompatibel halten; neue Felder in `migrate()` ergänzen.
 - UI-Texte auf Deutsch, Zielgruppe 12 Jahre.
+- Mathearbeit: Logik rein in `app/js/math/` (exakt rechnen mit `frac.js`, keine Fließkomma-Vergleiche), Oberfläche in `app/js/mathe.js`, eigener Speicher `einmaleins-mathe-v1`. Jeder Generator braucht Lösung, Lösungsweg und Tests mit vielen Zufallsaufgaben.
+- Zielgruppe der Mathearbeit: Lernerin mit wenig Verständnis für das Thema; frustfrei bauen: kurze Häppchen, erst erklären, Tipp ohne Strafe, zweiter Versuch, Bilder statt nur Zahlen, kein Zeitdruck, freundliche Sprache.

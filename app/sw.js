@@ -1,6 +1,6 @@
 // Service Worker: hält die App offline verfügbar.
 // Der Spielstand liegt im localStorage, nicht hier. Bei jeder Änderung an App-Dateien VERSION erhöhen.
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 const CACHE = `einmaleins-${VERSION}`;
 const CORE = [
   './',
@@ -13,6 +13,9 @@ const CORE = [
   './js/forest.js',
   './js/forest-model.js',
   './js/forest-themes.js',
+  './js/mathe.js',
+  './js/math/frac.js',
+  './js/math/brueche.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

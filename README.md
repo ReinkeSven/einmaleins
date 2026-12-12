@@ -13,6 +13,7 @@ Lernspiel fürs kleine Einmaleins, vorwärts (`7 · 8`) und rückwärts (`56 : 8
 - **Monster-Hüpfen:** Jump and Run nur zum Spaß, auf das Monster mit der richtigen Zahl springen. Zählt nicht für die Statistik.
 - **Gamification:** Album als 10×10-Matrix (Übung, Bronze, Silber, Gold), 30 Medaillen, XP und Level, Streak
 - **Wald:** jede Aufgabe eine Pflanze, die mit dem Lernstand wächst; durstige Pflanzen und Gießrunde; Bewohner für Serien und Erfolge; Tag und Nacht; Weihnachtswald im Dezember und fünf freispielbare Motive
+- **Mathearbeit üben:** eigener Bereich für Brüche und Dezimalzahlen (Klasse 6) nach der Checkliste der Lehrkraft, mit Erklärungen, Tipps, zweitem Versuch, Ampel und Probearbeit; unabhängig vom Einmaleins
 - **Statistik:** Trefferquote, Antwortzeiten, Verlauf über 14 Tage, schwierigste Aufgaben
 - **Offline-fähig** und auf dem Home-Bildschirm installierbar
 
@@ -55,6 +56,18 @@ Details in [`app/js/model.js`](app/js/model.js).
 
 Der Wald wird aus dem Lernstand berechnet. Gespeichert werden nur die gewählte Ansicht (`forestTheme`) und freigeschaltete Motive (`themes`), damit ein erreichtes Motiv frei bleibt. Motive als Daten: [`app/js/forest-themes.js`](app/js/forest-themes.js). Details in [`app/js/forest-model.js`](app/js/forest-model.js).
 
+## Mathearbeit üben
+
+Eigener Bereich, unabhängig vom Einmaleins (Speicher `einmaleins-mathe-v1`). Aufbau als Themenpaket, damit spätere Arbeiten ein neues Paket bekommen können.
+
+| Größe | Regel |
+|---|---|
+| Themen | 13 Zeilen der Checkliste, je Thema ein Generator mit Prüfung, Lösung und Lösungsweg |
+| Sitzung | Thema 5 Aufgaben (mit Erklärung vorab), gemischt 6, Probearbeit 13 (eine je Thema, ohne Hilfen) |
+| Fehler | erst „Noch nicht ganz“ mit Tipp und zweitem Versuch, danach Lösung und Lösungsweg |
+| Ampel | letzte 10 Antworten je Thema; grün ab 85 % und mindestens 5 Antworten, gelb ab 60 %; es zählt nur „ohne Tipp beim ersten Versuch richtig“, Hilfe ist neutral |
+| Gemischt | schwache und neue Themen öfter |
+
 ## Entwicklung
 
 Voraussetzung: Node.js ab Version 20.
@@ -79,6 +92,9 @@ app/               ausgelieferte Web-App (wird so auf GitHub Pages veröffentlic
   js/forest.js     Wald-Panorama (Canvas)
   js/forest-themes.js  Wald-Motive als Daten (Farben, Wetter, Deko)
   js/pixel.js      gemeinsame Pixel-Art-Helfer
+  js/mathe.js      Oberfläche „Mathearbeit üben“
+  js/math/frac.js  exakte Bruchrechnung (Kürzen, Periode, schriftliche Division)
+  js/math/brueche.js  Themenpaket Brüche: Generatoren, Lösungswege, Ampel, Erklärungen
   sw.js            Service Worker (Offline-Cache)
   manifest.webmanifest
   icons/

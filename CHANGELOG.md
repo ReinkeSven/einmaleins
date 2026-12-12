@@ -2,6 +2,17 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [1.7.0] - 2026-12-12
+
+### Hinzugefügt
+- Bereich „Mathearbeit üben“ (Brüche und Dezimalzahlen, Klasse 6), unabhängig vom Einmaleins, mit eigenem Speicher (`einmaleins-mathe-v1`)
+- 13 Themen nach der Checkliste der Lehrkraft, jeweils mit Buchverweis, kurzer Erklärung („So geht's“), zufällig erzeugten Aufgaben und Lösungsweg
+- Eingaben: Vergleichszeichen, Bruch und gemischte Zahl, Dezimalzahl mit Periodenfeld und Vorschau, Ordnen per Antippen, Zahlenstrahl zum Antippen, Auswahl
+- Ampel je Thema aus den letzten 10 Antworten; „Weiter lernen“ führt der Reihe nach durch die Checkliste
+- Lernfreundlich gestaltet: kurze Sitzungen (5 bzw. 6 Aufgaben), Tipp ohne Strafe, zweiter Versuch mit Tipp vor der Auflösung, Bruchstreifen zum Anschauen, kein Zeitdruck, freundliche Sprache
+- Probearbeit: eine Aufgabe je Thema ohne Hilfen, Auswertung mit allen Lösungswegen am Ende
+- Exakte Bruchrechnung (`math/frac.js`), Themenpaket (`math/brueche.js`), Oberfläche (`mathe.js`); Unit-Tests mit 5200 Zufallsaufgaben, E2E-Tests mit echter Bedienung aller Themen
+
 ## [1.6.0] - 2026-11-25
 
 ### Hinzugefügt

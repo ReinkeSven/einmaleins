@@ -10,6 +10,7 @@ import {
   checkThemes, activeTheme, selectableThemes, isChristmasSeason,
 } from './forest-model.js';
 import { THEME_STYLES, themeSwatch } from './forest-themes.js';
+import { initMathe, matheEntryCard, MATHE_VIEWS, mountMathe, handleMatheClick, isMatheSession } from './mathe.js';
 import { createForestView, creatureIcon } from './forest.js';
 
 const KEY = 'einmaleins-arena-v1';
@@ -346,6 +347,7 @@ function vHome() {
     <svg viewBox="0 0 120 90" class="fun-mon" aria-hidden="true"><path d="M22 82Q14 14 60 10Q106 14 98 82Z" fill="var(--sun)" stroke="var(--ink)" stroke-width="5"/><circle cx="45" cy="38" r="10" fill="#fff"/><circle cx="76" cy="38" r="10" fill="#fff"/><circle cx="43" cy="40" r="5" fill="var(--ink)"/><circle cx="74" cy="40" r="5" fill="var(--ink)"/><path d="M33 22L54 30M88 22L67 30" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text x="60" y="72" text-anchor="middle" font-family="Dela Gothic One, Arial Black, sans-serif" font-size="26" fill="var(--ink)">56</text></svg>
     <span><b>Monster-Hüpfen</b><small>Nur zum Spaß · Bestwert ${loadFun().best} Münzen</small></span>
   </button>
+  ${matheEntryCard()}
   ${needBackup ? '<div class="note"><b>Backup fällig.</b> Dein Fortschritt liegt nur auf diesem Handy. <button data-tab="more">Jetzt sichern</button></div>' : ''}
   ${!storageOK ? '<div class="note"><b>Speichern geht hier nicht.</b> Dieser Browser erlaubt keinen Speicher. Sichere deinen Fortschritt nach dem Spielen unter Backup.</div>' : ''}
   ${forestPreview()}
@@ -608,7 +610,7 @@ function vHelp() {
   <button class="btn" data-tab="home">Zurück</button>`;
 }
 
-const VIEWS = { home: vHome, help: vHelp, forest: vForest, stats: vStats, medals: vMedals, more: vMore, play: vPlay, result: vResult, runner: () => '<div id="runroot" class="runroot"></div>' };
+const VIEWS = { ...MATHE_VIEWS, home: vHome, help: vHelp, forest: vForest, stats: vStats, medals: vMedals, more: vMore, play: vPlay, result: vResult, runner: () => '<div id="runroot" class="runroot"></div>' };
 
 function show(v) {
   view = v;
@@ -616,9 +618,11 @@ function show(v) {
   if (runner) { runner.destroy(); runner = null; }
   if (forestView) { forestView.destroy(); forestView = null; }
   document.body.classList.toggle('playing', v === 'play' || v === 'runner');
+  document.body.classList.toggle('session', isMatheSession(v));
   $('#view').innerHTML = VIEWS[v]();
   if (v === 'runner') mountRunner();
   if (v === 'forest' || v === 'home') mountForest(v);
+  mountMathe(v);
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === v ? 'page' : 'false'));
   if (v !== 'play') window.scrollTo(0, 0);
 }
@@ -724,9 +728,10 @@ const ACTIONS = {
 document.addEventListener('click', e => {
   const t = e.target;
   if (t.id === 'sheet') { closeSheet(); return; }
-  const el = t.closest('[data-act],[data-tab],[data-mode],[data-album],[data-cell],[data-row],[data-grove],[data-theme]');
+  const el = t.closest('[data-m],[data-act],[data-tab],[data-mode],[data-album],[data-cell],[data-row],[data-grove],[data-theme]');
   if (!el || el.closest('#pad')) return;
   const ds = el.dataset;
+  if (ds.m && handleMatheClick(el)) return;   // Mathearbeit (eigene Logik)
   if (ds.tab) { closeSheet(); ui = blankUi(); show(ds.tab); return; }
   if (ds.mode) { S.mode = ds.mode; save(); show('home'); return; }
   if (ds.album) { S.album = ds.album; save(); show('home'); return; }
@@ -743,6 +748,7 @@ document.addEventListener('change', e => {
 });
 
 /* ---------- Start ---------- */
+initMathe({ show, esc });
 probeStorage();
 const local = loadLocal();
 S = local ? migrate(local) : freshState();
